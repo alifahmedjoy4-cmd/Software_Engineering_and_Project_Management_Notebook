@@ -1,5 +1,3 @@
-<div align="center">
-
 #  Spring Boot Cognitive Skills Assessment
 
 ### 🔗 GitHub Repo
@@ -28,11 +26,11 @@ Department of ICT, MBSTU
 
 ##  Assignment Instructions
 
-**Topics:** Framework, JPA, Annotation, Dependency Injection, IoC, JDBC, REST API
+### Topics: Framework, JPA, Annotation, Dependency Injection, IoC, JDBC, REST API
 
 Each question contains code with one or more errors. Identify ALL errors and explain how to fix them.
 
-**Total:** 10 questions x 0.5 points = 5 points
+### Total:10 questions x 0.5 points = 5 points
 
 Submit the `readme.md` file and add the GitHub repo URL on top of the readme.
 
@@ -51,8 +49,7 @@ public class DemoApplication {
     }
 }
 ```
-
-> **TASK:** Find the errors. Why will this app fail to start as a Spring Boot application?
+ ### TASK: Find the errors. Why will this app fail to start as a Spring Boot application?
 
 ### Answer
 
@@ -61,7 +58,7 @@ public class DemoApplication {
 2. `SpringApplication` is not imported (`org.springframework.boot.SpringApplication`), so it does not even compile.
 3. `args` is not passed to `run(...)`, so command-line arguments are ignored.
 
-**Why it fails:** Without `@SpringBootApplication` there is no auto-configuration and no component scanning. Spring does not know the class is a configuration source, so no embedded web server (Tomcat) is configured. The context fails with a message like *"Unable to start ServletWebServerApplicationContext due to missing ServletWebServerFactory bean"*.
+### Why it fails: Without `@SpringBootApplication` there is no auto-configuration and no component scanning. Spring does not know the class is a configuration source, so no embedded web server (Tomcat) is configured. The context fails with a message like *"Unable to start ServletWebServerApplicationContext due to missing ServletWebServerFactory bean"*.
 
 ####  Fix
 ```java
@@ -100,8 +97,7 @@ public class OrderRepository {
     public List<Order> findAll() { return new ArrayList<>(); }
 }
 ```
-
-> **TASK:** Identify the annotation misuse and why OrderRepository cannot be injected. How to fix?
+ ### TASK: Identify the annotation misuse and why OrderRepository cannot be injected. How to fix?
 
 ###  Answer
 
@@ -109,7 +105,7 @@ public class OrderRepository {
 1. `OrderService` is annotated with `@Repository`, but it is a service-layer class. It should be `@Service`. `@Repository` is for the data-access layer (it also enables persistence exception translation).
 2. `OrderRepository` has **no stereotype annotation** (`@Repository`/`@Component`), so component scanning never registers it as a bean.
 
-**Why it cannot be injected:** Only beans in the Spring container can be autowired. `OrderRepository` is a plain class, so Spring finds no bean of that type and throws `UnsatisfiedDependencyException` / `NoSuchBeanDefinitionException` at startup.
+### Why it cannot be injected: Only beans in the Spring container can be autowired. `OrderRepository` is a plain class, so Spring finds no bean of that type and throws `UnsatisfiedDependencyException` / `NoSuchBeanDefinitionException` at startup.
 
 ####  Fix
 ```java
@@ -152,15 +148,15 @@ public class PaymentService {
 }
 ```
 
-> **TASK:** What runtime error occurs, and why? Give TWO ways to fix it (hint: constructor injection, lifecycle callback).
+### TASK: What runtime error occurs, and why? Give TWO ways to fix it (hint: constructor injection, lifecycle callback).
 
 ###  Answer
 
-**Runtime error:** `NullPointerException` inside the constructor.
+### Runtime error:`NullPointerException` inside the constructor.
 
-**Why:** With field injection, Spring first creates the object by calling the constructor and only afterwards injects `@Autowired` fields. When the constructor calls `gateway.init()`, `gateway` is still `null`.
+### Why: With field injection, Spring first creates the object by calling the constructor and only afterwards injects `@Autowired` fields. When the constructor calls `gateway.init()`, `gateway` is still `null`.
 
-**Fix 1: Constructor injection**
+### Fix 1: Constructor injection
 ```java
 @Service
 public class PaymentService {
@@ -174,7 +170,7 @@ public class PaymentService {
 }
 ```
 
-**Fix 2: Lifecycle callback (`@PostConstruct`)**
+### Fix 2: Lifecycle callback (`@PostConstruct`)
 ```java
 @Service
 public class PaymentService {
@@ -218,22 +214,22 @@ public class AlertService {
 }
 ```
 
-> **TASK:** What exception is thrown at startup? Explain the cause and provide TWO fixes.
+### TASK: What exception is thrown at startup? Explain the cause and provide TWO fixes.
 
 ###  Answer
 
-**Exception:** `NoUniqueBeanDefinitionException` (wrapped in `UnsatisfiedDependencyException`), with a message like *"expected single matching bean but found 2: emailNotifier, smsNotifier"*.
+### Exception: `NoUniqueBeanDefinitionException` (wrapped in `UnsatisfiedDependencyException`), with a message like *"expected single matching bean but found 2: emailNotifier, smsNotifier"*.
 
 **Cause:** `AlertService` asks for a `Notifier`, but two beans (`EmailNotifier` and `SmsNotifier`) implement that interface. Spring cannot decide which one to inject.
 
-**Fix 1: `@Primary`** on the default implementation
+### Fix 1: `@Primary` on the default implementation
 ```java
 @Component
 @Primary
 public class EmailNotifier implements Notifier { ... }
 ```
 
-**Fix 2: `@Qualifier`** at the injection point
+### Fix 2: `@Qualifier` at the injection point
 ```java
 @Service
 public class AlertService {
@@ -272,18 +268,18 @@ public class ReportService {
 }
 ```
 
-> **TASK:** Explain what violates the IoC principle here, and how to correct it. Why might this create multiple instances / bypass the container?
+### TASK: Explain what violates the IoC principle here, and how to correct it. Why might this create multiple instances / bypass the container?
 
 ###  Answer
 
-**What violates IoC:** `ReportService` creates the configuration itself with `new AppConfig().dataSource()`. Under Inversion of Control the *container* creates, wires and manages objects, and the class should only declare what it needs.
+### What violates IoC:`ReportService` creates the configuration itself with `new AppConfig().dataSource()`. Under Inversion of Control the *container* creates, wires and manages objects, and the class should only declare what it needs.
 
-**Why it bypasses the container / creates multiple instances**
+### Why it bypasses the container / creates multiple instances
 - `new AppConfig()` is a plain object, not the CGLIB-proxied `@Configuration` bean. The proxy is what guarantees singleton scope for `@Bean` methods.
 - Every call creates a **new** `HikariDataSource`, meaning a new connection pool each time, which wastes resources and can exhaust database connections.
 - The container does not manage this instance, so lifecycle callbacks (`close()`/destroy), property binding and post-processing are skipped, and the pool is never shut down.
 
-**Fix:** let Spring inject the singleton bean.
+### Fix:et Spring inject the singleton bean.
 ```java
 @Service
 public class ReportService {
@@ -376,7 +372,7 @@ public class StudentRepository extends JpaRepository<Student> {
 }
 ```
 
-> **TASK:** Identify the errors (consider: class vs. interface, generics, derived query method parameters). Rewrite correctly.
+### TASK:Identify the errors (consider: class vs. interface, generics, derived query method parameters). Rewrite correctly.
 
 ###  Answer
 
@@ -415,13 +411,13 @@ public List<String> getNames(String city) throws SQLException {
 }
 ```
 
-> **TASK:** Identify TWO major problems (security and resource management). Rewrite using safe practices (or Spring's JdbcTemplate).
+### TASK:Identify TWO major problems (security and resource management). Rewrite using safe practices (or Spring's JdbcTemplate).
 
 ###  Answer
 
-**Problem 1: Security (SQL injection).** The query is built by string concatenation. An input like `' OR '1'='1` returns all users, and worse input can modify or drop data. The fix is a `PreparedStatement` with a `?` parameter.
+### Problem 1: Security (SQL injection). The query is built by string concatenation. An input like `' OR '1'='1` returns all users, and worse input can modify or drop data. The fix is a `PreparedStatement` with a ? parameter.
 
-**Problem 2: Resource management.** `Connection`, `Statement` and `ResultSet` are never closed, which leaks connections. The fix is try-with-resources, which closes them automatically even when exceptions occur.
+### Problem 2: Resource management.`Connection`, `Statement` and `ResultSet` are never closed, which leaks connections. The fix is try-with-resources, which closes them automatically even when exceptions occur.
 
 **Fix A: Plain JDBC (safe)**
 ```java
@@ -444,7 +440,7 @@ public List<String> getNames(String city) throws SQLException {
 }
 ```
 
-**Fix B: Spring `JdbcTemplate`**
+### Fix B: Spring `JdbcTemplate`
 ```java
 @Repository
 public class UserDao {
@@ -489,7 +485,7 @@ public class UserController {
 }
 ```
 
-> **TASK:** Find the errors. Why will GET /api/users/5 and POST /api/users (JSON body) not behave as expected?
+### TASK:Find the errors. Why will GET /api/users/5 and POST /api/users (JSON body) not behave as expected?
 
 ###  Answer
 
@@ -551,7 +547,7 @@ public class ProductController {
 }
 ```
 
-> **TASK:** Identify THREE design/code problems (hint: Optional handling, HTTP method/URI convention, response status codes). Rewrite properly.
+### TASK:Identify THREE design/code problems (hint: Optional handling, HTTP method/URI convention, response status codes). Rewrite properly.
 
 ###  Answer
 
@@ -595,10 +591,8 @@ Alternative for `get`: `repo.findById(id).orElseThrow(() -> new ResponseStatusEx
 
 ---
 
-<div align="center">
-
 ###  Thank you for reviewing
 
 Made with  by **Alif Ahmed Joy** · IT24015 · MBSTU
 
-</div>
+---
