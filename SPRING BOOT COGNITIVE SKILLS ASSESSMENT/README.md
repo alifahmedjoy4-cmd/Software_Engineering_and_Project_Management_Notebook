@@ -2,18 +2,19 @@
 
 #  Spring Boot Cognitive Skills Assessment
 
-### Find the bug. Explain it. Fix it.
-
-![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.x-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
-![JPA](https://img.shields.io/badge/JPA-Hibernate-59666C?style=for-the-badge&logo=hibernate&logoColor=white)
-![REST](https://img.shields.io/badge/REST-API-0A66C2?style=for-the-badge)
-![Score](https://img.shields.io/badge/Total-5_Points-success?style=for-the-badge)
-
 ### 🔗 GitHub Repo
 **https://github.com/alifahmedjoy4-cmd/Software_Engineering_and_Project_Management_Notebook/tree/main/SPRING%20BOOT%20COGNITIVE%20SKILLS%20ASSESSMENT**
 
 </div>
+
+---
+
+## Submitted By
+
+**Alif Ahmed Joy**<br>
+Student ID: IT24015<br>
+Department of ICT, MBSTU<br>
+3rd Year, 1st Semester (Session 2023-24)
 
 ---
 
@@ -22,13 +23,6 @@
 **Dr. Ziaur Rahman**<br>
 Professor<br>
 Department of ICT, MBSTU
-
-## Submitted By
-
-**Alif Ahmed Joy**<br>
-Student ID: IT24015<br>
-Department of ICT, MBSTU<br>
-3rd Year, 1st Semester (Session 2023-24)
 
 ---
 
