@@ -23,7 +23,7 @@
 Professor<br>
 Department of ICT, MBSTU
 
-## 👤 Submitted By
+## Submitted By
 
 **Alif Ahmed Joy**<br>
 Student ID: IT24015<br>
@@ -559,7 +559,7 @@ public class ProductController {
 
 > **TASK:** Identify THREE design/code problems (hint: Optional handling, HTTP method/URI convention, response status codes). Rewrite properly.
 
-### 💡 Answer
+###  Answer
 
 ####  Problems
 1. **Optional handling:** `repo.findById(id).get()` throws `NoSuchElementException` when the product does not exist, which produces a **500 Internal Server Error**. It should return **404 Not Found**.
