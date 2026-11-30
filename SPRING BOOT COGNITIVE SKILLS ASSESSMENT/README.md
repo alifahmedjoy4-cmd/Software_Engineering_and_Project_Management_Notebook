@@ -32,7 +32,7 @@ Department of ICT, MBSTU<br>
 
 ---
 
-## 📋 Assignment Instructions
+##  Assignment Instructions
 
 **Topics:** Framework, JPA, Annotation, Dependency Injection, IoC, JDBC, REST API
 
@@ -44,9 +44,9 @@ Submit the `readme.md` file and add the GitHub repo URL on top of the readme.
 
 ---
 
-## 🚀 Q1. Framework Basics (Main Class)
+##  Q1. Framework Basics (Main Class)
 
-### 📝 Question
+###  Question
 
 ```java
 package com.example.demo;
@@ -62,14 +62,14 @@ public class DemoApplication {
 
 ### 💡 Answer
 
-#### ❌ Errors
+####  Errors
 1. The class is missing `@SpringBootApplication` (which combines `@SpringBootConfiguration`, `@EnableAutoConfiguration` and `@ComponentScan`).
 2. `SpringApplication` is not imported (`org.springframework.boot.SpringApplication`), so it does not even compile.
 3. `args` is not passed to `run(...)`, so command-line arguments are ignored.
 
 **Why it fails:** Without `@SpringBootApplication` there is no auto-configuration and no component scanning. Spring does not know the class is a configuration source, so no embedded web server (Tomcat) is configured. The context fails with a message like *"Unable to start ServletWebServerApplicationContext due to missing ServletWebServerFactory bean"*.
 
-#### ✅ Fix
+####  Fix
 ```java
 package com.example.demo;
 
@@ -86,9 +86,9 @@ public class DemoApplication {
 
 ---
 
-## 🏷️ Q2. Annotation: Stereotypes
+##  Q2. Annotation: Stereotypes
 
-### 📝 Question
+###  Question
 
 ```java
 @Repository
@@ -109,15 +109,15 @@ public class OrderRepository {
 
 > **TASK:** Identify the annotation misuse and why OrderRepository cannot be injected. How to fix?
 
-### 💡 Answer
+###  Answer
 
-#### ❌ Errors
+####  Errors
 1. `OrderService` is annotated with `@Repository`, but it is a service-layer class. It should be `@Service`. `@Repository` is for the data-access layer (it also enables persistence exception translation).
 2. `OrderRepository` has **no stereotype annotation** (`@Repository`/`@Component`), so component scanning never registers it as a bean.
 
 **Why it cannot be injected:** Only beans in the Spring container can be autowired. `OrderRepository` is a plain class, so Spring finds no bean of that type and throws `UnsatisfiedDependencyException` / `NoSuchBeanDefinitionException` at startup.
 
-#### ✅ Fix
+####  Fix
 ```java
 @Service
 public class OrderService {
@@ -141,9 +141,9 @@ public class OrderRepository {
 
 ---
 
-## 💉 Q3. Dependency Injection
+##  Q3. Dependency Injection
 
-### 📝 Question
+###  Question
 
 ```java
 @Service
@@ -160,7 +160,7 @@ public class PaymentService {
 
 > **TASK:** What runtime error occurs, and why? Give TWO ways to fix it (hint: constructor injection, lifecycle callback).
 
-### 💡 Answer
+###  Answer
 
 **Runtime error:** `NullPointerException` inside the constructor.
 
@@ -197,9 +197,9 @@ public class PaymentService {
 
 ---
 
-## ⚖️ Q4. Dependency Injection: Ambiguity
+##  Q4. Dependency Injection: Ambiguity
 
-### 📝 Question
+###  Question
 
 ```java
 public interface Notifier { void send(String msg); }
@@ -226,7 +226,7 @@ public class AlertService {
 
 > **TASK:** What exception is thrown at startup? Explain the cause and provide TWO fixes.
 
-### 💡 Answer
+###  Answer
 
 **Exception:** `NoUniqueBeanDefinitionException` (wrapped in `UnsatisfiedDependencyException`), with a message like *"expected single matching bean but found 2: emailNotifier, smsNotifier"*.
 
@@ -255,9 +255,9 @@ public class AlertService {
 
 ---
 
-## 🔄 Q5. IoC: Bean Configuration
+##  Q5. IoC: Bean Configuration
 
-### 📝 Question
+### Question
 
 ```java
 @Configuration
@@ -280,7 +280,7 @@ public class ReportService {
 
 > **TASK:** Explain what violates the IoC principle here, and how to correct it. Why might this create multiple instances / bypass the container?
 
-### 💡 Answer
+###  Answer
 
 **What violates IoC:** `ReportService` creates the configuration itself with `new AppConfig().dataSource()`. Under Inversion of Control the *container* creates, wires and manages objects, and the class should only declare what it needs.
 
@@ -308,9 +308,9 @@ public class ReportService {
 
 ---
 
-## 🗄️ Q6. JPA: Entity Mapping
+##  Q6. JPA: Entity Mapping
 
-### 📝 Question
+###  Question
 
 ```java
 @Entity
@@ -328,16 +328,16 @@ public class Student {
 
 > **TASK:** Find AT LEAST THREE errors (syntax and JPA-related). How to fix?
 
-### 💡 Answer
+###  Answer
 
-#### ❌ Errors
+####  Errors
 1. Missing semicolon after `private String email`, a **syntax error**.
 2. No `@Id` on the `id` field. Every JPA entity must have a primary key, otherwise Hibernate throws *"No identifier specified for entity"*.
 3. No `@GeneratedValue`, so the id strategy is undefined (the id would have to be set manually).
 4. Missing imports (`jakarta.persistence.*`; `javax.persistence.*` on older Spring Boot 2).
 5. No getters/setters, so the data cannot be accessed from outside (needed for JSON serialisation and normal use).
 
-#### ✅ Fix
+####  Fix
 ```java
 import jakarta.persistence.*;
 
@@ -370,9 +370,9 @@ public class Student {
 
 ---
 
-## 📦 Q7. JPA: Repository
+##  Q7. JPA: Repository
 
-### 📝 Question
+###  Question
 
 ```java
 @Repository
@@ -384,15 +384,15 @@ public class StudentRepository extends JpaRepository<Student> {
 
 > **TASK:** Identify the errors (consider: class vs. interface, generics, derived query method parameters). Rewrite correctly.
 
-### 💡 Answer
+###  Answer
 
-#### ❌ Errors
+####  Errors
 1. `StudentRepository` is declared as a **class** and uses `extends`. Spring Data repositories must be **interfaces**, and a class cannot extend an interface.
 2. `JpaRepository<Student>` is missing the second generic type, the ID type: `JpaRepository<Student, Long>`.
 3. `@Repository` is unnecessary on a Spring Data interface (Spring Data creates the implementation and registers it automatically).
 4. `findByNameAndAge(String name)` takes one parameter, but a derived query on `Name` **and** `Age` needs two. The method parameters must match the properties in order. `Student` also needs an `age` field.
 
-#### ✅ Fix
+####  Fix
 ```java
 public interface StudentRepository extends JpaRepository<Student, Long> {
 
@@ -402,9 +402,9 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
 
 ---
 
-## 🔌 Q8. JDBC
+##  Q8. JDBC
 
-### 📝 Question
+###  Question
 
 ```java
 public List<String> getNames(String city) throws SQLException {
@@ -423,7 +423,7 @@ public List<String> getNames(String city) throws SQLException {
 
 > **TASK:** Identify TWO major problems (security and resource management). Rewrite using safe practices (or Spring's JdbcTemplate).
 
-### 💡 Answer
+###  Answer
 
 **Problem 1: Security (SQL injection).** The query is built by string concatenation. An input like `' OR '1'='1` returns all users, and worse input can modify or drop data. The fix is a `PreparedStatement` with a `?` parameter.
 
@@ -471,9 +471,9 @@ public class UserDao {
 
 ---
 
-## 🌐 Q9. REST API: Controller
+##  Q9. REST API: Controller
 
-### 📝 Question
+###  Question
 
 ```java
 @Controller
@@ -497,15 +497,15 @@ public class UserController {
 
 > **TASK:** Find the errors. Why will GET /api/users/5 and POST /api/users (JSON body) not behave as expected?
 
-### 💡 Answer
+###  Answer
 
-#### ❌ Errors
+#### Errors
 1. `@Controller` is used instead of `@RestController` (or `@ResponseBody`). With `@Controller`, the returned `User` is treated as a **view name**, not written as JSON, which causes a view-resolution error or a 404/500.
 2. `getUser(Long id)` has no `@PathVariable`. The `{id}` in the URL is not bound, so `id` is looked up as a plain request parameter and ends up `null`. `GET /api/users/5` therefore calls `findById(null)`.
 3. `create(User user)` has no `@RequestBody`. Without it, Spring binds the object from form/query parameters (`@ModelAttribute`), not from the JSON body, so the user's fields come out empty/`null`.
 4. (Improvement) Field injection should be replaced with constructor injection. `POST` should return `201 Created`.
 
-#### ✅ Fix
+####  Fix
 ```java
 @RestController
 @RequestMapping("/api/users")
@@ -532,9 +532,9 @@ public class UserController {
 
 ---
 
-## 🛡️ Q10. REST API: HTTP Semantics and Error Handling
+##  Q10. REST API: HTTP Semantics and Error Handling
 
-### 📝 Question
+###  Question
 
 ```java
 @RestController
@@ -561,13 +561,13 @@ public class ProductController {
 
 ### 💡 Answer
 
-#### ❌ Problems
+####  Problems
 1. **Optional handling:** `repo.findById(id).get()` throws `NoSuchElementException` when the product does not exist, which produces a **500 Internal Server Error**. It should return **404 Not Found**.
 2. **HTTP method / URI convention:** `@PostMapping("/delete/{id}")` puts a verb in the URI and uses POST for deletion. It should be `DELETE /api/products/{id}`.
 3. **Response status codes:** `delete` returns the plain string `"deleted"` with `200 OK`, even if the id does not exist. It should return **204 No Content** on success (and 404 if not found).
 4. (Improvement) Use constructor injection instead of field injection.
 
-#### ✅ Fix
+####  Fix
 ```java
 @RestController
 @RequestMapping("/api/products")
