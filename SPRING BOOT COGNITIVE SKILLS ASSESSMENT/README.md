@@ -11,7 +11,7 @@
 ![Score](https://img.shields.io/badge/Total-5_Points-success?style=for-the-badge)
 
 ### 🔗 GitHub Repo
-**https://github.com/&lt;your-username&gt;/&lt;your-repo-name&gt;**
+**https://github.com/alifahmedjoy4-cmd/Software_Engineering_and_Project_Management_Notebook/tree/main/SPRING%20BOOT%20COGNITIVE%20SKILLS%20ASSESSMENT;**
 
 </div>
 
@@ -60,7 +60,7 @@ public class DemoApplication {
 
 > **TASK:** Find the errors. Why will this app fail to start as a Spring Boot application?
 
-### 💡 Answer
+### Answer
 
 ####  Errors
 1. The class is missing `@SpringBootApplication` (which combines `@SpringBootConfiguration`, `@EnableAutoConfiguration` and `@ComponentScan`).
