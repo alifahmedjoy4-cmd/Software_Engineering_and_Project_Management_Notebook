@@ -11,7 +11,7 @@
 ![Score](https://img.shields.io/badge/Total-5_Points-success?style=for-the-badge)
 
 ### 🔗 GitHub Repo
-**https://github.com/alifahmedjoy4-cmd/Software_Engineering_and_Project_Management_Notebook/tree/main/SPRING%20BOOT%20COGNITIVE%20SKILLS%20ASSESSMENT;**
+**https://github.com/alifahmedjoy4-cmd/Software_Engineering_and_Project_Management_Notebook/tree/main/SPRING%20BOOT%20COGNITIVE%20SKILLS%20ASSESSMENT**
 
 </div>
 
