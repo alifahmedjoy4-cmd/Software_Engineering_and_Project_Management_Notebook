@@ -217,14 +217,4 @@ java Main < input.txt
 ```
 
 Each solution is a standalone `Main.java` that reads from standard input and writes to standard output. Keep the two problems in separate folders, since both use the class name `Main`.
-
-## Suggested Structure
-
-```
-.
-├── README.md
-├── A_BeautifulNumber/
-│   └── Main.java
-└── B_PalindromeMachine/
-    └── Main.java
 ```
