@@ -6,7 +6,7 @@ Two problems solved in Java, with the approach, complexity, code, and sample I/O
 
 | Problem | Topic | Technique |
 |---|---|---|
-| [A. Beautiful Number](#a-beautiful-number) | Math / Greedy | Case analysis |
+| [A. Numbers on the Board](#a-Numbers on the Board) | Math / Greedy | Case analysis |
 | [B. Palindrome Machine](#b-palindrome-machine) | Strings | Interval DP + reconstruction |
 
 ---
