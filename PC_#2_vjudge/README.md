@@ -1,6 +1,6 @@
 # Competitive Programming Solutions (Java)
 
-Two problems solved in Java, with the approach, complexity, and sample I/O for each.
+Two problems solved in Java, with the approach, complexity, code, and sample I/O for each.
 
 ## Contents
 
@@ -11,7 +11,7 @@ Two problems solved in Java, with the approach, complexity, and sample I/O for e
 
 ---
 
-## A. Beautiful Number
+## A. Numbers on the Board
 
 ### Problem
 All integers from `l` to `r` (inclusive) are written on the board. A number is **beautiful** if it equals the sum of all numbers currently on the board (including itself). You may erase any numbers, but at least one must remain. Find the minimum number of erasures so that a beautiful number exists.
@@ -21,12 +21,43 @@ All integers from `l` to `r` (inclusive) are written on the board. A number is *
 ### Key Idea
 A number `x` is beautiful when all the *other* remaining numbers sum to `0`.
 
-- **`l` and `r` have the same sign (0 not in range):** the other numbers can never sum to 0, so keep just one number and erase the rest. Answer: `r - l`.
-- **`l ≤ 0 ≤ r`:**
-  - Keep `0` and every pair `(-k, k)` for `k = 1..min(-l, r)`. These sum to 0, which gives `2·pairs + 1` numbers.
-  - Add one extra number `x` that is not in a pair, which is possible whenever `-l ≠ r`. This keeps `2·pairs + 2` numbers.
-  - Answer: `max(0, n - (2·pairs + 2))`, where `n = r - l + 1` and `pairs = min(-l, r)`.
-  - When `-l == r`, nothing needs erasing: the whole board sums to 0 and `0` is beautiful. The `max(0, ...)` covers this.
+- **`l` and `r` have the same sign (0 not in range):** keep just one number and erase the rest. Answer: `r - l`.
+- **`l ≤ 0 ≤ r`:** keep `0` and every pair `(-k, k)` for `k = 1..min(-l, r)`, plus one extra number if available (when `-l ≠ r`).
+  Answer: `max(0, n - (2·pairs + 2))`, where `n = r - l + 1` and `pairs = min(-l, r)`.
+
+### Code
+
+```java
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int t = sc.nextInt();
+
+        while (t-- > 0) {
+            int l = sc.nextInt();
+            int r = sc.nextInt();
+
+            int ans;
+
+            if (l <= 0 && r >= 0) {
+                int n = r - l + 1;
+                int pairs = Math.min(-l, r);
+
+                ans = Math.max(0, n - (2 * pairs + 2));
+            } else {
+                ans = r - l;
+            }
+
+            System.out.println(ans);
+        }
+
+        sc.close();
+    }
+}
+```
 
 ### Complexity
 `O(1)` per test case.
@@ -55,14 +86,110 @@ Given a string `S`, add the **minimum number of characters** (at any position) t
 **Constraints:** `1 ≤ T ≤ 2000`, `1 ≤ |S| ≤ 100`
 
 ### Approach
-1. **DP for the minimum insertions** — `dp[i][j]` is the minimum insertions to make `s[i..j]` a palindrome:
+1. **DP for minimum insertions** — `dp[i][j]` is the minimum insertions to make `s[i..j]` a palindrome:
    - `s[i] == s[j]` → `dp[i][j] = dp[i+1][j-1]`
    - otherwise → `dp[i][j] = 1 + min(dp[i+1][j], dp[i][j-1])`
    - base case: `i >= j` → `0`
-2. **Reconstruction** (`build`) — walk the DP table to build the palindrome:
+2. **Reconstruction** (`build`) — walk the DP table:
    - equal ends → keep both and recurse inward
-   - unequal ends → mirror whichever end leads to the cheaper subproblem
-   - on a tie, mirror the lexicographically smaller end character, since that character becomes the outermost one
+   - unequal ends → mirror the end that leads to the cheaper subproblem
+   - on a tie, mirror the lexicographically smaller end character
+
+### Code
+
+```java
+import java.util.Scanner;
+
+public class Main {
+
+    static int[][] dp;
+
+    static int solve(String s, int i, int j) {
+
+        if (i >= j) {
+            return 0;
+        }
+
+        if (dp[i][j] != -1) {
+            return dp[i][j];
+        }
+
+        if (s.charAt(i) == s.charAt(j)) {
+            return dp[i][j] = solve(s, i + 1, j - 1);
+        }
+
+        return dp[i][j] = 1 + Math.min(
+            solve(s, i + 1, j),
+            solve(s, i, j - 1)
+        );
+    }
+
+    static String build(String s, int i, int j) {
+
+        if (i > j) {
+            return "";
+        }
+
+        if (i == j) {
+            return String.valueOf(s.charAt(i));
+        }
+
+        if (s.charAt(i) == s.charAt(j)) {
+            return s.charAt(i) +
+                   build(s, i + 1, j - 1) +
+                   s.charAt(j);
+        }
+
+        int left = dp[i + 1][j];
+        int right = dp[i][j - 1];
+
+        if (left < right ||
+            (left == right && s.charAt(i) < s.charAt(j))) {
+
+            return s.charAt(i) +
+                   build(s, i + 1, j) +
+                   s.charAt(i);
+
+        } else {
+
+            return s.charAt(j) +
+                   build(s, i, j - 1) +
+                   s.charAt(j);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int t = sc.nextInt();
+
+        for (int tc = 1; tc <= t; tc++) {
+
+            String s = sc.next();
+
+            int n = s.length();
+
+            dp = new int[n][n];
+
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < n; j++) {
+                    dp[i][j] = -1;
+                }
+            }
+
+            int ans = solve(s, 0, n - 1);
+
+            String palindrome = build(s, 0, n - 1);
+
+            System.out.println("Case " + tc + ": " +
+                               ans + " " + palindrome);
+        }
+
+        sc.close();
+    }
+}
+```
 
 ### Complexity
 - Time: `O(n²)` per test case for the DP, plus `O(n)` recursion steps to build the answer.
@@ -89,7 +216,7 @@ javac Main.java
 java Main < input.txt
 ```
 
-Each solution is a standalone `Main.java` that reads from standard input and writes to standard output. Keep the two problems in separate folders or files, since both use the class name `Main`.
+Each solution is a standalone `Main.java` that reads from standard input and writes to standard output. Keep the two problems in separate folders, since both use the class name `Main`.
 
 ## Suggested Structure
 
